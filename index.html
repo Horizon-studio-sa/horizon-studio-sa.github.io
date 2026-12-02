@@ -159,7 +159,7 @@ footer b{color:var(--hi);font-weight:600}
 <script>
 {
   // add each account link here when ready
-  const links=[["i-itch","itch.io","https://horizon-studiosa.itch.io"],["i-dc","Discord","#"],["i-ig","Instagram","#"],["i-tt","TikTok","#"],["i-x","X","#"],["i-yt","YouTube","#"]];
+  const links=[["i-itch","itch.io","https://horizon-studio-sa.itch.io"],["i-dc","Discord","#"],["i-ig","Instagram","#"],["i-tt","TikTok","#"],["i-x","X","#"],["i-yt","YouTube","#"]];
   const html=links.map(([i,n,u])=>`<a href="${u}"${u!=="#"?' target="_blank" rel="noopener"':''} aria-label="${n}" title="${n}"><svg><use href="#${i}"/></svg></a>`).join('');
   document.getElementById('soc').innerHTML=html;
   document.getElementById('soc2').innerHTML=html;
