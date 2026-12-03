@@ -1,0 +1,29 @@
+TULIP HOP - Press description
+Developer: Horizon Studio (Saudi Arabia)
+Release: Friday 1 January 2027, 8 pm (Saudi time / UTC+3)
+Platforms: Windows, Linux, Web browser, Android
+Price: Free (no ads)
+Languages: English, Arabic
+Controls: Keyboard & mouse, PlayStation & Xbox controllers, touch (Android)
+
+SHORT (1 line)
+A free pixel-art platformer: chase the Queen Bee across 11 levels and win back the bunny village's Seed of Life.
+
+MEDIUM
+The bunny village blooms thanks to the Seed of Life, until the Queen Bee swoops in and steals it. One brave bunny sets off after her. Run, jump, dash and shoot through 11 hand-made levels, collect tulips, avoid sticky honey and face the Queen Bee in the final fight. Tulip Hop is the first game from Horizon Studio, an independent studio from Saudi Arabia. Free, no ads, in English and Arabic.
+
+FEATURES
+- 11 hand-made levels and a final boss: the Queen Bee
+- Run, jump, dash and shoot
+- Collect tulips in every level; find the golden carrot to refill your health
+- Checkpoints that are saved even if you close the game
+- Full Arabic and English, picked from your system language
+- Plays with keyboard, PlayStation and Xbox controllers, or touch on Android
+
+LINKS
+Press kit: https://horizon-studio-sa.github.io/press.html
+Studio: https://horizon-studio-sa.github.io
+itch.io: https://horizon-studio-sa.itch.io
+X: https://x.com/horizonstudiosa
+TikTok: https://www.tiktok.com/@horizonstudiosa
+Contact: horizonstudio.sa@gmail.com

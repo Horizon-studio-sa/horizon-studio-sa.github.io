@@ -182,6 +182,7 @@ footer b{color:var(--hi);font-weight:600}
   <div class="itch">
     <p data-en="All our games are on itch.io">كل ألعابنا موجودة على itch.io</p>
     <a class="btn" href="https://horizon-studio-sa.itch.io" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg><span data-en="Visit our itch.io page">زوروا صفحتنا على itch.io</span></a>
+    <a class="btn line" id="presslink" style="margin:8px" href="press-ar.html"><span data-en="Press kit">الملف الصحفي</span></a>
   </div>
 </section>
 
@@ -216,6 +217,7 @@ footer b{color:var(--hi);font-weight:600}
     document.documentElement.dir=l==='ar'?'rtl':'ltr';
     items.forEach(el=>el.innerHTML=l==='ar'?el.dataset.ar:el.dataset.en);
     btn.textContent=l==='ar'?'English':'العربية';
+    document.getElementById('presslink').href=l==='ar'?'press-ar.html':'press.html';
     btn.style.fontFamily=l==='ar'?'Sora,sans-serif':'Cairo,sans-serif';
     try{localStorage.setItem('hs-lang',l)}catch(e){}
   };
