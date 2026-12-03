@@ -6,25 +6,31 @@
 <title>Horizon Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Sora:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, minimal, confident studio card
    IDEA: a game studio's simple landing, alternating night and sand bands
    PICTURE: the faceted H emblem in the hero, game cards in the games band
    COLOUR and TYPE: night ink + cream bands, burgundy accent; Cairo + Sora
-   LAYOUT: centred hero, about, games grid, contact, footer */
+   LAYOUT: centred hero, about, games grid with itch.io link, contact, footer; AR/EN switch top corner */
 :root{color-scheme:light;--night:#160B0D;--night2:#1F1013;--cream:#F5EEE8;--ink:#1D0F10;--mute:#6b5a58;--bur:#8E2436;--bur2:#B8405A;--hi:#E0647C}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.8 Cairo,system-ui,sans-serif;background:var(--cream);color:var(--ink);overflow-x:clip}
+html[lang=en] body{font-family:Sora,system-ui,sans-serif;font-size:16px}
 a{color:inherit;text-decoration:none}
 .en{font-family:Sora,sans-serif;direction:ltr;unicode-bidi:isolate}
 h1,h2,h3{margin:0;line-height:1.2}
 h2{font-size:clamp(28px,4vw,38px);font-weight:800;text-align:center;margin-bottom:28px}
+html[lang=en] h2{font-weight:700}
 .band{padding:clamp(56px,8vw,96px) max(5vw,18px)}
 .dark{background:var(--night);color:#fff}
 .dark h2{color:#fff}
 .light h2{color:var(--bur)}
+
+/* language switch */
+.lang{position:fixed;top:14px;inset-inline-end:14px;z-index:10;min-height:40px;padding:0 16px;border:1px solid #ffffff40;border-radius:999px;background:#160B0Dcc;color:#fff;font:600 14px Sora,Cairo,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.lang:hover,.lang:focus-visible{background:var(--bur);border-color:var(--bur);outline:none}
 
 /* hero */
 .hero{min-height:100vh;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 40%,#2a1216 0%,var(--night) 65%)}
@@ -33,8 +39,12 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;text-align:center;margin-botto
 .hero h1{font-size:clamp(40px,7vw,72px);font-weight:600;letter-spacing:.08em;color:#fff;margin:4px 0}
 .hero h1 small{display:block;font-size:.3em;letter-spacing:.6em;color:#cdb7b5;margin-top:6px}
 .hero .tag{color:var(--hi);font-weight:700;font-size:clamp(17px,2vw,20px);margin:10px 0 24px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 26px;border-radius:12px;background:var(--bur2);color:#fff;font-weight:700;transition:background .2s,transform .2s}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 26px;border-radius:12px;background:var(--bur2);color:#fff;font-weight:700;transition:background .2s,transform .2s}
 .btn:hover,.btn:focus-visible{background:var(--bur);transform:translateY(-2px);outline:none}
+.btn.line{background:transparent;border:1.5px solid #ffffff50}
+.btn.line:hover,.btn.line:focus-visible{background:#ffffff14;border-color:#fff}
+.btn svg{width:20px;height:20px;fill:currentColor}
 .social{display:flex;justify-content:center;gap:6px;margin-top:22px}
 .social a{width:44px;height:44px;display:grid;place-items:center;color:#fff;border-radius:10px;transition:color .2s,background .2s}
 .social a:hover,.social a:focus-visible{color:var(--hi);background:#ffffff10;outline:none}
@@ -43,22 +53,40 @@ h2{font-size:clamp(28px,4vw,38px);font-weight:800;text-align:center;margin-botto
 /* about */
 .about{text-align:center}
 .about p{max-width:760px;margin:0 auto;font-size:clamp(17px,2vw,19px);font-weight:700}
+html[lang=en] .about p{font-weight:600}
 .about b{color:var(--bur)}
 
 /* games */
 .games{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
-.card{width:300px;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0006;transition:transform .25s}
+.card{width:300px;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;box-shadow:0 10px 30px #0006;transition:transform .25s;display:flex;flex-direction:column}
 .card:hover{transform:translateY(-6px)}
 .card .img{aspect-ratio:16/9;position:relative;background:#2a1216}
 .card .img svg{position:absolute;inset:0;width:100%;height:100%}
-.card .b{padding:16px 18px 18px}
+.card .img img,.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+
+/* tulip hop screenshots */
+.showcase{max-width:1000px;margin:56px auto 0}
+.showcase h3{color:#fff;font-size:clamp(20px,2.6vw,26px);font-weight:800;text-align:center;margin-bottom:6px}
+.showcase .sub{color:#cdb7b5;text-align:center;margin:0 0 20px}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.shots button{position:relative;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;cursor:zoom-in;background:#2a1216;box-shadow:0 10px 30px #0006;transition:transform .25s}
+.shots button:hover,.shots button:focus-visible{transform:translateY(-4px);outline:2px solid var(--hi);outline-offset:2px}
+.shots span{position:absolute;inset-inline-start:10px;bottom:10px;background:#160B0Dd0;color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1280px)}
+dialog::backdrop{background:#000c}
+dialog img{display:block;width:100%;height:auto;border-radius:10px;image-rendering:pixelated}
+@media(max-width:600px){.shots{grid-template-columns:1fr}}
+.card .b{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .card p{margin:0;font-size:14px;color:var(--mute);line-height:1.6}
-.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:14px;gap:10px}
 .card h3{font-size:19px;font-weight:800}
-.card .play{color:var(--bur2);font-weight:700;font-size:15px}
-.card .soon{font-size:13px;font-weight:700;color:var(--bur);background:#8E243618;padding:3px 12px;border-radius:999px}
+.card .play{color:var(--bur2);font-weight:700;font-size:14px;white-space:nowrap}
+.card .play:hover,.card .play:focus-visible{color:var(--bur);text-decoration:underline;outline:none}
+.card .soon{font-size:13px;font-weight:700;color:var(--bur);background:#8E243618;padding:3px 12px;border-radius:999px;white-space:nowrap}
 .card.ghost{background:transparent;border:2px dashed #ffffff30;box-shadow:none;color:#fff;display:grid;place-items:center;text-align:center;min-height:260px}
 .card.ghost p{color:#cdb7b5}
+.itch{text-align:center;margin-top:36px}
+.itch p{color:#cdb7b5;margin:0 0 12px}
 
 /* contact */
 .contact{text-align:center}
@@ -97,64 +125,77 @@ footer b{color:var(--hi);font-weight:600}
     </g>
     <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15V9l5.75 3z"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.7-5.9 6.7H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1zm-1.2 17h1.8L6.6 4.3H4.7z"/></symbol>
-    <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.6 2.2-5.8 5.8-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2.2 5.6 5.8 5.8 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2.2-5.6-5.8-5.8-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.3-.1-4s0-2.9.1-4C4.2 5.4 5.4 4.2 8 4.1c1-.1 1.3-.1 4-.1z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.6 2.2-5.8 5.8-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2.2 5.6 5.8 5.800 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2.2-5.6-5.8-5.8-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.3-.1-4s0-2.9.1-4C4.2 5.4 5.4 4.2 8 4.1c1-.1 1.3-.1 4-.1z"/></symbol>
     <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.3 6.3 0 1 0 5.5 6.3V8.6a7.8 7.8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"/></symbol>
     <symbol id="i-dc" viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.8-3.5-13.7zM8.3 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></symbol>
     <symbol id="i-itch" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.5 2.5 0 0 1-4.3 1.2L14.6 16H9.4l-2.2 2.2A2.5 2.5 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7zm0 3v1.5H5.5v1.5H7v1.5h1.5V13H10v-1.5H8.5V10zm8.5.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm2.5 2.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></symbol>
   </defs>
 </svg>
 
+<button class="lang" id="lang" type="button" aria-label="Switch language">English</button>
+
 <header class="hero" id="top">
   <div class="rise">
     <svg class="logo" viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg>
-    <p class="hi">أهلًا بكم في</p>
+    <p class="hi" data-en="Welcome to">أهلًا بكم في</p>
     <h1 class="en">HORIZON<small>STUDIO</small></h1>
-    <p class="tag">استوديو ألعاب مستقل من السعودية 🇸🇦</p>
-    <a class="btn" href="#about">من نحن؟</a>
+    <p class="tag" data-en="An independent game studio from Saudi Arabia 🇸🇦">استوديو ألعاب مستقل من السعودية 🇸🇦</p>
+    <div class="btns">
+      <a class="btn" href="#games" data-en="Our games">ألعابنا</a>
+      <a class="btn line" href="#about" data-en="About us">من نحن؟</a>
+    </div>
     <div class="social" id="soc"></div>
   </div>
 </header>
 
 <section class="band light about" id="about">
-  <h2>من نحن؟</h2>
-  <p>Horizon Studio استوديو ألعاب مستقل من السعودية.<br>بدأنا بلعبة منصّات ثنائية الأبعاد، والحين نشتغل على ألعاب ثلاثية الأبعاد بمحرك <b class="en">Unreal Engine 5</b>.<br>هدفنا: عوالم سينمائية تخلّي اللاعب يخلّص اللعبة ويقول: <b>أبي زيادة!</b></p>
+  <h2 data-en="About us">من نحن؟</h2>
+  <p data-en="Horizon Studio is an independent game studio focused on crafting distinctive, one-of-a-kind gameplay experiences.<br>We bring together creativity, passion and innovation to build games players enjoy.<br><b>Horizon doesn't just make games... it builds worlds.</b>">استوديو هورايزن هو استوديو ألعاب مستقل يركز على صناعة تجارب لعب مميزة وفريدة.<br>نجمع بين الإبداع والشغف والابتكار لتطوير ألعاب يستمتع بها اللاعبون.<br><b>هورايزن لا تصنع ألعابًا فقط... بل تصنع عوالم.</b></p>
 </section>
 
 <section class="band dark" id="games">
-  <h2>ألعابنا</h2>
+  <h2 data-en="Our games">ألعابنا</h2>
   <div class="games">
     <article class="card">
       <div class="img">
-        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1420"/><stop offset=".6" stop-color="#b0553a"/><stop offset="1" stop-color="#e9a35a"/></linearGradient></defs>
-          <rect width="320" height="180" fill="url(#sk)"/>
-          <circle cx="230" cy="118" r="34" fill="#F2B950" opacity=".55"/>
-          <g fill="#5a1f24" opacity=".9"><rect x="170" y="80" width="20" height="56"/><rect x="196" y="64" width="28" height="72"/><polygon points="196,64 210,46 224,64"/><rect x="230" y="92" width="16" height="44"/></g>
-          <path d="M0 136 C60 112 120 122 170 132 S270 112 320 126 V180 H0Z" fill="#6a2a26"/>
-          <path d="M0 156 C90 136 180 162 250 148 S300 142 320 150 V180 H0Z" fill="#2a1014"/>
-          <g transform="translate(80 136)" fill="#0F0A0B"><rect x="-2" y="-20" width="4" height="13" rx="2"/><circle cy="-24" r="4"/><path d="M-2 -7 L-5 0 M2 -7 L5 0" stroke="#0F0A0B" stroke-width="3" stroke-linecap="round"/></g>
-        </svg>
+        <img src="img/tulip-hop-village.webp" alt="" loading="lazy">
       </div>
       <div class="b">
-        <p>مغامرة في صحراء ضخمة مجهولة، تكشف فيها سر المدينة المفقودة.</p>
-        <div class="row"><h3 class="en">Project Desert</h3><span class="soon">قيد التطوير</span></div>
+        <p data-en="A pixel platformer: chase the Queen Bee across 11 levels and win back the bunny village's golden carrot.">لعبة منصّات بكسل: طارد ملكة النحل عبر 11 مرحلة ورجّع الجزرة الذهبية لقرية الأرانب.</p>
+        <div class="row"><h3 data-en="<span class='en'>Tulip Hop</span>">قفزة التوليب</h3><a class="play" href="https://horizon-studio-sa.itch.io" target="_blank" rel="noopener" data-en="On itch.io ↗">على itch.io ↖</a></div>
       </div>
     </article>
     <article class="card ghost">
-      <div class="b"><h3>لعبة جديدة</h3><p>قريبًا…</p></div>
+      <div class="b"><h3 data-en="New game">لعبة جديدة</h3><p data-en="Coming soon…">قريبًا…</p></div>
     </article>
+  </div>
+  <div class="showcase">
+    <h3 data-en="Inside <span class='en'>Tulip Hop</span>">من داخل قفزة التوليب</h3>
+    <p class="sub" data-en="Real screenshots from the game">لقطات حقيقية من اللعبة</p>
+    <div class="shots">
+      <button type="button" data-full="img/tulip-hop-attack.webp"><img src="img/tulip-hop-attack.webp" alt="" loading="lazy"><span data-en="The Queen Bee attacks the village">ملكة النحل تهاجم القرية</span></button>
+      <button type="button" data-full="img/tulip-hop-boss.webp"><img src="img/tulip-hop-boss.webp" alt="" loading="lazy"><span data-en="The final boss fight">المعركة الأخيرة</span></button>
+      <button type="button" data-full="img/tulip-hop-level.webp"><img src="img/tulip-hop-level.webp" alt="" loading="lazy"><span data-en="Collect the tulips">اجمع زهور التوليب</span></button>
+      <button type="button" data-full="img/tulip-hop-honey.webp"><img src="img/tulip-hop-honey.webp" alt="" loading="lazy"><span data-en="Watch out for the sticky honey">احذر من العسل اللزج</span></button>
+    </div>
+  </div>
+  <div class="itch">
+    <p data-en="All our games are on itch.io">كل ألعابنا موجودة على itch.io</p>
+    <a class="btn" href="https://horizon-studio-sa.itch.io" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-itch"/></svg><span data-en="Visit our itch.io page">زوروا صفحتنا على itch.io</span></a>
   </div>
 </section>
 
 <section class="band light contact" id="contact">
-  <h2>تواصل معنا</h2>
-  <div class="mail"><a class="en" id="em" href="mailto:horizonstudio.sa@gmail.com">horizonstudio.sa@gmail.com</a><button id="cp" type="button">نسخ</button></div>
+  <h2 data-en="Contact us">تواصل معنا</h2>
+  <div class="mail"><a class="en" id="em" href="mailto:horizonstudio.sa@gmail.com">horizonstudio.sa@gmail.com</a><button id="cp" type="button" data-en="Copy">نسخ</button></div>
 </section>
 
 <footer>
   <div class="social" id="soc2"></div>
-  <span>جميع الحقوق محفوظة © 2026 <b class="en">Horizon Studio</b></span>
+  <span data-en="All rights reserved © 2026 <b class='en'>Horizon Studio</b>">جميع الحقوق محفوظة © 2026 <b class="en">Horizon Studio</b></span>
 </footer>
+
+<dialog id="view"><img id="viewImg" alt=""></dialog>
 
 <script>
 {
@@ -163,11 +204,37 @@ footer b{color:var(--hi);font-weight:600}
   const html=links.map(([i,n,u])=>`<a href="${u}"${u!=="#"?' target="_blank" rel="noopener"':''} aria-label="${n}" title="${n}"><svg><use href="#${i}"/></svg></a>`).join('');
   document.getElementById('soc').innerHTML=html;
   document.getElementById('soc2').innerHTML=html;
+
+  // language: every element with data-en has its English text; the Arabic is what's written in the page
+  const items=[...document.querySelectorAll('[data-en]')];
+  items.forEach(el=>el.dataset.ar=el.innerHTML);
+  const btn=document.getElementById('lang');
+  let lang='ar';
+  const setLang=l=>{
+    lang=l;
+    document.documentElement.lang=l;
+    document.documentElement.dir=l==='ar'?'rtl':'ltr';
+    items.forEach(el=>el.innerHTML=l==='ar'?el.dataset.ar:el.dataset.en);
+    btn.textContent=l==='ar'?'English':'العربية';
+    btn.style.fontFamily=l==='ar'?'Sora,sans-serif':'Cairo,sans-serif';
+    try{localStorage.setItem('hs-lang',l)}catch(e){}
+  };
+  btn.addEventListener('click',()=>setLang(lang==='ar'?'en':'ar'));
+  let saved=null;
+  try{saved=localStorage.getItem('hs-lang')}catch(e){}
+  if(saved==='en')setLang('en');
+
+  // screenshots open big when clicked
+  const view=document.getElementById('view'), viewImg=document.getElementById('viewImg');
+  document.querySelectorAll('.shots button').forEach(x=>x.addEventListener('click',()=>{viewImg.src=x.dataset.full;view.showModal()}));
+  view.addEventListener('click',()=>view.close());
+
   const b=document.getElementById('cp');
   b.addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(document.getElementById('em').textContent);b.textContent='تم ✓'}
-    catch(e){b.textContent='انسخه يدويًا'}
-    setTimeout(()=>{b.textContent='نسخ'},1800);
+    const done=lang==='ar'?'تم ✓':'Copied ✓', manual=lang==='ar'?'انسخه يدويًا':'Copy it manually';
+    try{await navigator.clipboard.writeText(document.getElementById('em').textContent);b.textContent=done}
+    catch(e){b.textContent=manual}
+    setTimeout(()=>{b.textContent=lang==='ar'?'نسخ':'Copy'},1800);
   });
 }
 </script>
