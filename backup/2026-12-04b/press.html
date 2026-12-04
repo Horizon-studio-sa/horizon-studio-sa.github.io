@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tulip Hop: Press Kit | Horizon Studio</title>
+<meta property="og:title" content="Tulip Hop: Press Kit | Horizon Studio">
+<meta property="og:image" content="https://horizon-studio-sa.github.io/press/web/poster-en.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#160B0D;--night2:#1F1013;--cream:#F5EEE8;--ink:#1D0F10;--mute:#6b5a58;--bur:#8E2436;--bur2:#B8405A;--hi:#E0647C}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);overflow-x:clip}
+body.ar{font:17px/1.8 Cairo,system-ui,sans-serif}
+body.en{font:16px/1.75 Sora,system-ui,sans-serif}
+a{color:inherit}
+.lat{font-family:Sora,sans-serif;direction:ltr;unicode-bidi:isolate}
+h1,h2,h3{margin:0;line-height:1.25}
+h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;color:var(--bur);margin-bottom:18px}
+.dark h2{color:#fff}
+.wrap{max-width:1040px;margin:0 auto}
+.band{padding:clamp(44px,6vw,72px) max(5vw,18px)}
+.dark{background:var(--night);color:#fff}
+.top{position:sticky;top:0;z-index:5;background:#160B0Df0;backdrop-filter:blur(6px);display:flex;justify-content:space-between;align-items:center;padding:10px max(4vw,14px);color:#fff}
+.top a{text-decoration:none;font-weight:700;display:flex;align-items:center;gap:10px;min-height:40px}
+.top svg{width:32px;height:32px}
+.top .sw{border:1px solid #ffffff40;border-radius:999px;padding:0 16px;font-size:14px}
+.top .sw:hover,.top .sw:focus-visible{background:var(--bur);border-color:var(--bur);outline:none}
+.hero{background:radial-gradient(ellipse at 50% 30%,#2a1216 0%,var(--night) 70%);color:#fff;text-align:center;padding:clamp(40px,6vw,72px) max(5vw,18px) clamp(48px,6vw,80px)}
+.hero .kicker{color:var(--hi);font-weight:700;margin:0 0 10px}
+.hero .gl{width:min(520px,86vw);height:auto;image-rendering:pixelated;display:block;margin:0 auto 10px}
+.hero p.lead{max-width:680px;margin:6px auto 22px;color:#e9dcda;font-size:clamp(16px,1.9vw,19px)}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;background:var(--bur2);color:#fff;font-weight:700;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover,.btn:focus-visible{background:var(--bur);transform:translateY(-2px);outline:none}
+.btn.line{background:transparent;border:1.5px solid #ffffff50}
+.btn.line:hover,.btn.line:focus-visible{background:#ffffff14;border-color:#fff}
+.btn small{font-weight:500;opacity:.8}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px;align-items:start}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #1D0F1018}
+th,td{padding:11px 16px;text-align:start;vertical-align:top;border-bottom:1px solid #eee3dc;font-size:15px}
+th{color:var(--mute);font-weight:700;white-space:nowrap;width:1%}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.box{background:#fff;border-radius:14px;padding:20px 22px;box-shadow:0 8px 24px #1D0F1018;margin-bottom:18px}
+.box h3{font-size:16px;color:var(--bur);display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.box p{margin:0}
+.copy{min-height:36px;padding:0 14px;border:0;border-radius:9px;background:var(--bur);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;flex-shrink:0}
+.copy:hover,.copy:focus-visible{background:var(--bur2);outline:none}
+ul.feat{margin:0;padding-inline-start:22px}
+ul.feat li{margin:4px 0}
+.vids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:720px){.vids{grid-template-columns:1fr}}
+.vid video{width:100%;aspect-ratio:16/9;display:block;border-radius:12px;background:#000}
+.vid .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px;color:#e9dcda}
+.vid a{color:var(--hi);font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.shot{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 24px #1D0F1018;text-decoration:none;transition:transform .2s}
+.shot:hover,.shot:focus-visible{transform:translateY(-4px);outline:2px solid var(--bur2)}
+.shot img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;image-rendering:pixelated}
+.shot span{display:flex;justify-content:space-between;padding:8px 12px;font-size:14px;font-weight:700}
+.shot span i{font-style:normal;color:var(--bur2)}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:16px}
+.logo{border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 8px 24px #1D0F1018;background:#fff}
+.logo .pic{height:150px;display:grid;place-items:center;padding:16px;background:repeating-conic-gradient(#eee3dc 0 25%,#fff 0 50%) 0 0/20px 20px}
+.logo .pic.blk{background:#000}
+.logo img{max-width:100%;max-height:118px;image-rendering:pixelated}
+.logo span{display:block;padding:8px 12px;font-size:14px;font-weight:700}
+.contact{text-align:center}
+.contact .mail{display:inline-block;background:#fff;padding:14px 22px;border-radius:14px;font-weight:700;box-shadow:0 8px 24px #1D0F1018;text-decoration:none;color:var(--bur)}
+.contact .soc{margin-top:16px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
+.contact .soc a{font-weight:700;color:var(--bur2)}
+footer{background:var(--night);color:#cdb7b5;text-align:center;padding:16px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.btn,.shot{transition:none}}
+</style>
+</head>
+<body class="en">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="logo">
+      <polygon points="100,100 100,4 183.14,52" fill="#B8405A" fill-opacity=".30"/>
+      <polygon points="100,100 183.14,52 183.14,148" fill="#B8405A" fill-opacity=".20"/>
+      <polygon points="100,100 183.14,148 100,196" fill="#B8405A" fill-opacity=".12"/>
+      <polygon points="100,100 100,196 16.86,148" fill="#B8405A" fill-opacity=".18"/>
+      <polygon points="100,100 16.86,148 16.86,52" fill="#B8405A" fill-opacity=".26"/>
+      <polygon points="100,100 16.86,52 100,4" fill="#B8405A" fill-opacity=".36"/>
+      <g id="stem">
+        <polygon points="58,52 84,52 71,100" fill="#E0647C"/><polygon points="58,52 58,148 71,100" fill="#B8405A"/>
+        <polygon points="84,52 84,148 71,100" fill="#7A1C2E"/><polygon points="58,148 84,148 71,100" fill="#9A2C44"/>
+      </g>
+      <use href="#stem" x="58"/>
+      <polygon points="84,88 116,88 100,100" fill="#E0647C"/><polygon points="84,88 84,112 100,100" fill="#B8405A"/>
+      <polygon points="116,88 116,112 100,100" fill="#7A1C2E"/><polygon points="84,112 116,112 100,100" fill="#9A2C44"/>
+    </g>
+    <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15V9l5.75 3z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 2.5h3.3l-7.2 8.2 8.5 10.8h-6.6l-5.2-6.7-5.9 6.7H1.4l7.7-8.8L1 2.5h6.8l4.7 6.1zm-1.2 17h1.8L6.6 4.3H4.7z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm4.9-8.9a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2zM12 2.2c-2.7 0-3 0-4 .1-3.6.2-5.6 2.2-5.8 5.8-.1 1-.1 1.3-.1 4s0 3 .1 4c.2 3.6 2.2 5.6 5.8 5.800 1 .1 1.3.1 4 .1s3 0 4-.1c3.6-.2 5.6-2.2 5.8-5.8.1-1 .1-1.3.1-4s0-3-.1-4c-.2-3.6-2.2-5.6-5.8-5.8-1-.1-1.3-.1-4-.1zm0 1.8c2.6 0 2.9 0 4 .1 2.6.1 3.8 1.4 3.9 3.9.1 1 .1 1.3.1 4s0 2.9-.1 4c-.1 2.5-1.3 3.8-3.9 3.9-1 .1-1.3.1-4 .1s-2.9 0-4-.1c-2.6-.1-3.8-1.4-3.9-3.9-.1-1-.1-1.3-.1-4s0-2.9.1-4C4.2 5.4 5.4 4.2 8 4.1c1-.1 1.3-.1 4-.1z"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M16.6 2h-3.4v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .8.1V9.1a6.3 6.3 0 1 0 5.5 6.3V8.6a7.8 7.8 0 0 0 4.4 1.4V6.6c-2.4 0-4.4-2-4.4-4.6z"/></symbol>
+    <symbol id="i-dc" viewBox="0 0 24 24"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 11.9 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.8-9.8-3.5-13.7zM8.3 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7.4 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></symbol>
+    <symbol id="i-itch" viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 4a2.5 2.5 0 0 1-4.3 1.2L14.6 16H9.4l-2.2 2.2A2.5 2.5 0 0 1 2.9 17l-.8-4A5 5 0 0 1 7 7zm0 3v1.5H5.5v1.5H7v1.5h1.5V13H10v-1.5H8.5V10zm8.5.3a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm2.5 2.2a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></symbol>
+  </defs>
+</svg>
+
+<nav class="top"><a href="index.html"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#logo"/></svg>Horizon Studio</a><a class="sw" href="press-ar.html">العربية</a></nav>
+
+<header class="hero">
+  <p class="kicker">Press kit</p>
+  <img class="gl" src="press/logos/tulip-hop-logo-en.png" alt="Tulip Hop">
+  <p class="lead">A free pixel-art platformer from Saudi Arabia. Launching Friday 1 January 2027, 8 pm (KSA).</p>
+  <div class="btns">
+    <a class="btn" href="press/TulipHop_PressKit.zip" download>Download everything <small class="lat">ZIP · 29 MB</small></a>
+    <a class="btn line" href="#trailers">Watch the trailer</a>
+  </div>
+</header>
+
+<section class="band"><div class="wrap grid2">
+  <div><h2>Fact sheet</h2><table><tr><th>Developer</th><td>Horizon Studio, Saudi Arabia</td></tr><tr><th>Release</th><td>Friday 1 January 2027, 8 pm (UTC+3)</td></tr><tr><th>Platforms</th><td>Windows, Linux, Web browser, Android</td></tr><tr><th>Price</th><td>Free, no ads</td></tr><tr><th>Genre</th><td>2D pixel-art platformer</td></tr><tr><th>Languages</th><td>English, Arabic</td></tr><tr><th>Controls</th><td>Keyboard & mouse, PlayStation & Xbox controllers, touch</td></tr><tr><th>Where</th><td><a href="https://horizon-studio-sa.itch.io" target="_blank" rel="noopener">horizon-studio-sa.itch.io</a></td></tr><tr><th>Engine</th><td>Godot 4</td></tr></table></div>
+  <div><h2>About the game</h2>
+    <div class="box"><h3>Short<button class="copy" type="button" data-t="s">Copy</button></h3><p id="s">A free pixel-art platformer: chase the Queen Bee across 11 levels and win back the bunny village's Seed of Life.</p></div>
+    <div class="box"><h3>Description<button class="copy" type="button" data-t="m">Copy</button></h3><p id="m">The bunny village blooms thanks to the Seed of Life, until the Queen Bee swoops in and steals it. One brave bunny sets off after her. Run, jump, dash and shoot through 11 hand-made levels, collect tulips, avoid sticky honey and face the Queen Bee in the final fight. Tulip Hop is the first game from Horizon Studio, an independent studio from Saudi Arabia. Free, no ads, in English and Arabic.</p></div>
+    <div class="box"><h3>Features</h3><ul class="feat"><li>11 hand-made levels and a final boss: the Queen Bee</li><li>Run, jump, dash and shoot</li><li>Collect tulips; find the golden carrot to refill your health</li><li>Checkpoints saved even if you close the game</li><li>Full English and Arabic, picked from your system language</li><li>Keyboard, PlayStation and Xbox controllers, or touch on Android</li></ul></div>
+    <a class="btn" href="press/description-en.txt" download>Full description (.txt)</a>
+  </div>
+</div></section>
+
+<section class="band dark" id="trailers"><div class="wrap"><h2>Trailers</h2><div class="vids"><div class="vid"><video controls preload="none" poster="press/web/poster-en.jpg" src="press/video/tulip-hop-trailer-en.mp4"></video><div class="row"><span>English trailer · 60 s</span><a href="press/video/tulip-hop-trailer-en.mp4" download>Download ↓</a></div></div><div class="vid"><video controls preload="none" poster="press/web/poster-ar.jpg" src="press/video/tulip-hop-trailer-ar.mp4"></video><div class="row"><span>Arabic trailer · 60 s</span><a href="press/video/tulip-hop-trailer-ar.mp4" download>Download ↓</a></div></div></div></div></section>
+
+<section class="band"><div class="wrap"><h2>Screenshots</h2><p style="margin:-8px 0 18px;color:var(--mute)">1920×1080 PNG. Click to download.</p><div class="shots"><a class="shot" href="press/shots/tulip-hop-title-en.png" download><img src="press/web/title-en.webp" alt="Title screen" loading="lazy"><span>Title screen<i>PNG ↓</i></span></a><a class="shot" href="press/shots/tulip-hop-village.png" download><img src="img/tulip-hop-village.webp" alt="The bunny village" loading="lazy"><span>The bunny village<i>PNG ↓</i></span></a><a class="shot" href="press/shots/tulip-hop-attack.png" download><img src="img/tulip-hop-attack.webp" alt="The Queen Bee attacks" loading="lazy"><span>The Queen Bee attacks<i>PNG ↓</i></span></a><a class="shot" href="press/shots/tulip-hop-level.png" download><img src="img/tulip-hop-level.webp" alt="Collect the tulips" loading="lazy"><span>Collect the tulips<i>PNG ↓</i></span></a><a class="shot" href="press/shots/tulip-hop-honey.png" download><img src="img/tulip-hop-honey.webp" alt="Sticky honey" loading="lazy"><span>Sticky honey<i>PNG ↓</i></span></a><a class="shot" href="press/shots/tulip-hop-boss.png" download><img src="img/tulip-hop-boss.webp" alt="The final boss" loading="lazy"><span>The final boss<i>PNG ↓</i></span></a></div></div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap"><h2>Logos</h2><div class="logos"><a class="logo" href="press/logos/tulip-hop-logo-en.png" download><div class="pic "><img src="press/logos/tulip-hop-logo-en.png" alt="Tulip Hop logo (EN)" loading="lazy"></div><span>Tulip Hop logo (EN)</span></a><a class="logo" href="press/logos/tulip-hop-logo-ar.png" download><div class="pic "><img src="press/logos/tulip-hop-logo-ar.png" alt="Tulip Hop logo (AR)" loading="lazy"></div><span>Tulip Hop logo (AR)</span></a><a class="logo" href="press/logos/horizon-studio-logo-transparent.png" download><div class="pic "><img src="press/logos/horizon-studio-logo-transparent.png" alt="Horizon Studio (transparent)" loading="lazy"></div><span>Horizon Studio (transparent)</span></a><a class="logo" href="press/logos/horizon-studio-logo-black.png" download><div class="pic blk"><img src="press/logos/horizon-studio-logo-black.png" alt="Horizon Studio (black)" loading="lazy"></div><span>Horizon Studio (black)</span></a></div></div></section>
+
+<section class="band dark contact"><div class="wrap"><h2>Contact</h2><p>Keys, early builds or interviews: email us.</p>
+  <a class="mail lat" href="mailto:horizonstudio.sa@gmail.com">horizonstudio.sa@gmail.com</a>
+  <div class="soc lat"><a href="https://x.com/horizonstudiosa" target="_blank" rel="noopener">X</a><a href="https://www.tiktok.com/@horizonstudiosa" target="_blank" rel="noopener">TikTok</a><a href="https://horizon-studio-sa.itch.io" target="_blank" rel="noopener">itch.io</a></div>
+</div></section>
+
+<footer>© 2026 Horizon Studio. Free to use in coverage, streams and videos about Tulip Hop.</footer>
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.textContent;
+  try{await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent);b.textContent='Copied ✓'}catch(e){}
+  setTimeout(()=>b.textContent=t,1600);
+}));
+</script>
+<script src="menu.js"></script>
+</body>
+</html>
